@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Closets by Design — Presentation</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --p50:#EEEDFE;--p100:#CECBF6;--p200:#AFA9EC;--p400:#7F77DD;--p600:#534AB7;--p800:#3C3489;--p900:#26215C;
+  --t50:#E1F5EE;--t400:#1D9E75;--t600:#0F6E56;--t800:#085041;
+  --c50:#FAECE7;--c400:#D85A30;--c600:#993C1D;
+  --a50:#FAEEDA;--a400:#EF9F27;--a800:#633806;
+  --wh:#fff;--off:#f7f7f5;--txt:#1a1a1a;--txt2:#5a5a5a;--txt3:#9a9a9a;
+  --brd:rgba(0,0,0,0.09);--brd2:rgba(0,0,0,0.16);
+  --rmd:10px;--rlg:16px;--rxl:22px;
+}
+html,body{height:100%;background:var(--p900);}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;}
+
+/* HEADER */
+.hdr{width:100%;max-width:520px;padding:16px 18px 10px;display:flex;align-items:center;gap:12px;}
+.logo{font-size:12px;font-weight:500;color:var(--p200);letter-spacing:.04em;white-space:nowrap;}
+.prog-track{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;}
+.prog-fill{height:100%;background:var(--p400);border-radius:2px;transition:width .4s;}
+.slbl{font-size:11px;color:var(--p200);white-space:nowrap;}
+
+/* TABS */
+.tabs{width:100%;max-width:520px;display:flex;gap:6px;padding:0 16px 12px;}
+.tab{flex:1;padding:7px 4px;border-radius:var(--rmd);font-size:11px;font-weight:500;text-align:center;border:.5px solid transparent;cursor:pointer;transition:all .2s;color:var(--p200);background:rgba(255,255,255,.05);}
+.tab.active{background:var(--p600);color:var(--p50);border-color:var(--p400);}
+.tab.done{background:rgba(29,158,117,.15);color:#5DCAA5;border-color:rgba(29,158,117,.2);}
+
+/* CARD */
+.card-area{width:100%;max-width:520px;padding:0 14px 120px;}
+.slide{background:var(--wh);border-radius:var(--rxl);overflow:hidden;}
+.sh{padding:26px 22px 20px;}
+.sey{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:6px;}
+.stitle{font-size:24px;font-weight:500;color:var(--txt);line-height:1.2;margin-bottom:6px;}
+.ssub{font-size:14px;color:var(--txt2);line-height:1.6;}
+.sb{padding:0 22px 22px;}
+.dvdr{height:.5px;background:var(--brd);margin:0 22px 18px;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:26px;}
+.tli{position:relative;padding-bottom:14px;}
+.tli:last-child{padding-bottom:0;}
+.tl-line{position:absolute;left:-18px;top:20px;bottom:0;width:1px;background:var(--brd2);}
+.tli:last-child .tl-line{display:none;}
+.tl-n{position:absolute;left:-26px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--p600);color:#fff;font-size:9px;font-weight:500;display:flex;align-items:center;justify-content:center;}
+.tlt{font-size:15px;font-weight:500;color:var(--txt);}
+.tld{font-size:13px;color:var(--txt2);margin-top:2px;line-height:1.5;}
+
+/* CLOSET EXPLORER */
+.explorer{border-radius:var(--rlg);overflow:hidden;margin-bottom:14px;}
+.csvg-wrap{width:100%;background:#f0ebe0;}
+.section-btns{display:flex;flex-direction:column;gap:8px;padding:14px;}
+.sbtn{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--rlg);border:1.5px solid var(--brd);background:var(--off);cursor:pointer;transition:all .25s;text-align:left;width:100%;font-family:inherit;}
+.sbtn.act{border-color:var(--p600);background:var(--p50);}
+.sbtn.act .sbico{background:var(--p600);color:#fff;}
+.sbico{width:36px;height:36px;border-radius:10px;background:var(--p50);color:var(--p600);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .25s;}
+.sbtxt{flex:1;}
+.sbttl{font-size:14px;font-weight:500;color:var(--txt);margin-bottom:2px;}
+.sbdsc{font-size:12px;color:var(--txt2);line-height:1.4;}
+.sbarr{font-size:14px;color:var(--txt3);transition:transform .2s;}
+.sbtn.act .sbarr{transform:rotate(90deg);color:var(--p600);}
+.sdet{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);}
+.sdet.open{max-height:180px;}
+.sdetin{padding:10px 15px 14px;background:var(--p50);border-radius:0 0 var(--rlg) var(--rlg);margin-top:-6px;border:1.5px solid var(--p600);border-top:none;}
+.sdchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.sdchip{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--p100);color:var(--p800);font-weight:500;}
+.sdtxt{font-size:13px;color:var(--p800);line-height:1.5;}
+
+/* PRICE BUILDER */
+.dark-screen{background:var(--p900);padding:20px 18px 24px;}
+.price-total-wrap{border-radius:var(--rlg);padding:18px 20px;margin-bottom:18px;background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.1);}
+.price-eyebrow{font-size:10px;color:var(--p200);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.price-number{font-size:46px;font-weight:500;color:var(--p50);line-height:1;margin-bottom:4px;font-variant-numeric:tabular-nums;transition:color .3s;}
+.price-number.saving{color:#5DCAA5;}
+.price-sub{font-size:12px;color:var(--p400);margin-bottom:12px;min-height:16px;}
+.price-bar-track{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;}
+.price-bar-fill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1),background .4s;}
+.price-breakdown{margin-top:12px;display:flex;flex-direction:column;gap:4px;min-height:20px;}
+.bd-row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;}
+.bd-label{display:flex;align-items:center;gap:5px;}
+.bd-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.price-items{display:flex;flex-direction:column;gap:8px;}
+.pitem{border-radius:var(--rlg);padding:14px 16px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:12px;user-select:none;}
+.pitem.base-item{background:rgba(255,255,255,0.06);border:.5px solid rgba(255,255,255,0.1);}
+.pitem.base-item.on{background:rgba(83,74,183,0.2);border-color:var(--p400);}
+.pitem.toggle-item{background:rgba(255,255,255,0.04);border:.5px solid rgba(255,255,255,0.06);opacity:.4;}
+.pitem.toggle-item.unlocked{opacity:1;}
+.pitem.toggle-item.on{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);}
+.pitem.coupon-item{background:rgba(255,255,255,0.04);border:.5px dashed rgba(255,255,255,0.15);opacity:.4;}
+.pitem.coupon-item.unlocked{opacity:1;}
+.pitem.coupon-item.on{background:rgba(29,158,117,0.15);border-color:#1D9E75;border-style:solid;}
+.pitem-toggle{width:28px;height:28px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s;font-size:14px;color:#fff;}
+.pitem.on .pitem-toggle{background:var(--p600);border-color:var(--p600);}
+.pitem.coupon-item.on .pitem-toggle{background:var(--t600);border-color:var(--t600);}
+.pitem-icon{font-size:20px;flex-shrink:0;width:28px;text-align:center;}
+.pitem-body{flex:1;}
+.pitem-title{font-size:14px;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:2px;}
+.pitem-desc{font-size:11px;color:rgba(255,255,255,0.45);line-height:1.4;}
+.pitem-price{font-size:14px;font-weight:500;color:rgba(255,255,255,0.5);flex-shrink:0;min-width:48px;text-align:right;}
+.pitem.on .pitem-price{color:rgba(255,255,255,0.9);}
+.pitem.coupon-item.on .pitem-price{color:#5DCAA5;}
+.savingsbox{background:rgba(29,158,117,0.12);border:.5px solid rgba(29,158,117,0.25);border-radius:var(--rlg);padding:14px 16px;margin-top:16px;display:none;}
+.savingsbox.show{display:block;}
+.savingsbox-title{font-size:14px;font-weight:500;color:#5DCAA5;margin-bottom:4px;}
+.savingsbox-text{font-size:12px;color:rgba(29,158,117,0.8);line-height:1.6;}
+
+/* QUOTE */
+.qbox{background:var(--p50);border-radius:var(--rlg);padding:16px 18px;margin-bottom:14px;}
+.qt{font-size:14px;color:var(--p800);line-height:1.7;font-style:italic;}
+.qa{font-size:12px;color:var(--p600);margin-top:8px;font-weight:500;}
+
+/* PAYMENT */
+.pay-options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.pay-opt{border-radius:var(--rlg);border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);padding:16px 18px;cursor:pointer;transition:all .3s;}
+.pay-opt.selected{border-color:var(--p400);background:rgba(83,74,183,0.2);}
+.pay-opt.selected.fin{border-color:#1D9E75;background:rgba(29,158,117,0.15);}
+.pay-opt-header{display:flex;align-items:center;gap:12px;}
+.pay-opt-radio{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s;}
+.pay-opt.selected .pay-opt-radio{background:var(--p600);border-color:var(--p600);}
+.pay-opt.selected.fin .pay-opt-radio{background:var(--t600);border-color:var(--t600);}
+.pay-radio-dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transition:opacity .2s;}
+.pay-opt.selected .pay-radio-dot{opacity:1;}
+.pay-opt-icon{font-size:22px;flex-shrink:0;}
+.pay-opt-body{flex:1;}
+.pay-opt-title{font-size:15px;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:2px;}
+.pay-opt-sub{font-size:12px;color:rgba(255,255,255,0.45);}
+.pay-badge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:500;flex-shrink:0;}
+.pay-detail{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1);}
+.pay-opt.selected .pay-detail{max-height:500px;margin-top:12px;}
+.pay-detail-inner{padding-top:12px;border-top:.5px solid rgba(255,255,255,0.1);}
+.check-box{background:rgba(255,255,255,0.04);border-radius:var(--rmd);padding:14px;}
+.check-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid rgba(255,255,255,0.06);font-size:13px;}
+.check-row:last-child{border-bottom:none;}
+.check-row span:first-child{color:rgba(255,255,255,0.5);}
+.check-row span:last-child{color:rgba(255,255,255,0.85);font-weight:500;}
+.check-row span.green{color:#5DCAA5;}
+.fin-result{background:rgba(29,158,117,0.1);border:.5px solid rgba(29,158,117,0.2);border-radius:var(--rmd);padding:14px;}
+.fin-monthly{font-size:38px;font-weight:500;color:#5DCAA5;margin-bottom:4px;}
+.fin-note{font-size:12px;color:rgba(29,158,117,0.7);line-height:1.6;margin-bottom:12px;}
+.fin-timeline{display:flex;align-items:center;gap:8px;}
+.fin-tl-cap{min-width:62px;text-align:center;}
+.fin-tl-lbl{font-size:9px;color:rgba(255,255,255,0.35);margin-bottom:2px;}
+.fin-tl-val{font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);}
+.fin-tl-bar{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+.fin-tl-fill{height:100%;background:#1D9E75;border-radius:2px;animation:grow 1.2s ease-out forwards;}
+@keyframes grow{from{width:0}to{width:100%}}
+.fin-free{background:rgba(239,159,39,0.1);border:.5px solid rgba(239,159,39,0.2);border-radius:var(--rmd);padding:10px 12px;margin-top:10px;font-size:12px;color:#FAC775;line-height:1.5;}
+.price-input-top{background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.1);border-radius:var(--rlg);padding:16px 18px;margin-bottom:16px;}
+.pit-label{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.pit-val{font-size:30px;font-weight:500;color:var(--p50);margin-bottom:8px;}
+
+/* WHY US */
+.why-stats{display:flex;gap:8px;margin-bottom:16px;}
+.wstat{flex:1;background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.1);border-radius:var(--rlg);padding:14px 10px;text-align:center;cursor:pointer;transition:all .3s;}
+.wstat.act{border-color:var(--p400);background:rgba(83,74,183,0.2);}
+.wstat-num{font-size:26px;font-weight:500;color:var(--p50);margin-bottom:3px;}
+.wstat-lbl{font-size:10px;color:var(--p200);line-height:1.3;}
+.why-detail{border-radius:var(--rlg);padding:14px 16px;margin-bottom:14px;transition:all .3s;min-height:0;}
+.why-trust-list{display:flex;flex-direction:column;gap:8px;}
+.wti{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,0.05);border-radius:var(--rlg);padding:14px;border:.5px solid rgba(255,255,255,0.08);cursor:pointer;transition:all .3s;}
+.wti.lit{background:rgba(83,74,183,0.2);border-color:var(--p400);}
+.wti-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.wti-body{flex:1;}
+.wti-title{font-size:14px;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:3px;}
+.wti-desc{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;}
+.wti-expand{max-height:0;overflow:hidden;transition:max-height .3s;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.6;}
+.wti.lit .wti-expand{max-height:120px;margin-top:8px;}
+.why-quote{background:rgba(83,74,183,0.12);border:.5px solid rgba(83,74,183,0.3);border-radius:var(--rlg);padding:16px 18px;margin-top:14px;}
+.why-quote-txt{font-size:14px;color:var(--p100);line-height:1.7;font-style:italic;}
+.why-quote-attr{font-size:11px;color:var(--p400);margin-top:8px;font-weight:500;}
+
+/* CLOSING */
+.closing{background:var(--p900);border-radius:var(--rxl);padding:36px 22px;text-align:center;}
+.closing-big{font-size:48px;margin-bottom:14px;}
+.closing-title{font-size:23px;font-weight:500;color:var(--p50);line-height:1.3;margin-bottom:10px;}
+.closing-sub{font-size:14px;color:var(--p200);line-height:1.6;}
+.confrow{margin-top:22px;display:flex;flex-direction:column;gap:8px;}
+.confi{background:rgba(255,255,255,.07);border-radius:var(--rlg);padding:14px 18px;display:flex;align-items:center;gap:12px;}
+.confi span{font-size:14px;color:var(--p100);line-height:1.4;text-align:left;}
+
+/* BOTTOM */
+.botbar{position:fixed;bottom:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;padding:8px 18px 28px;background:linear-gradient(to top,var(--p900) 65%,transparent);}
+.botinner{width:100%;max-width:520px;display:flex;gap:10px;}
+.btnback{padding:14px 20px;border-radius:999px;border:.5px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.5);font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s;flex-shrink:0;}
+.btnback:hover{color:rgba(255,255,255,.85);}
+.btnnext{flex:1;padding:16px 24px;border-radius:999px;border:none;background:var(--p600);color:var(--p50);font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btnnext:hover{background:var(--p800);}
+.btnnext.teal{background:var(--t600);}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">Closets by Design</div>
+  <div class="prog-track"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  <div class="slbl" id="sl">1 / 7</div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="tab0" onclick="jump(0)">Agenda</div>
+  <div class="tab" id="tab1" onclick="jump(4)">Payment</div>
+  <div class="tab" id="tab2" onclick="jump(5)">Why us</div>
+</div>
+<div class="card-area" id="ca"></div>
+<div class="botbar">
+  <div class="botinner">
+    <button class="btnback" onclick="go(-1)">Back</button>
+    <button class="btnnext" id="bn" onclick="go(1)">Continue</button>
+  </div>
+</div>
+
+<script>
+var cur=0, TOTAL=7, activeKey=null;
+var NL=['Explore the sections','Build the price','How does that sound?','Payment options','Why Closets by Design','One more thing',''];
+
+function go(d){cur=Math.max(0,Math.min(TOTAL-1,cur+d));activeKey=null;render();}
+function jump(i){cur=[0,4,5][i];activeKey=null;render();}
+function gsec(n){return n<4?0:n===4?1:2;}
+
+function render(){
+  document.getElementById('pf').style.width=Math.round(cur/(TOTAL-1)*100)+'%';
+  document.getElementById('sl').textContent=(cur+1)+' / '+TOTAL;
+  var sec=gsec(cur);
+  ['tab0','tab1','tab2'].forEach(function(id,i){
+    var t=document.getElementById(id);
+    t.className='tab'+(i<sec?' done':i===sec?' active':'');
+  });
+  var bn=document.getElementById('bn');
+  if(cur===TOTAL-1){bn.textContent="Let's start measuring";bn.className='btnnext teal';}
+  else{bn.textContent=NL[cur]||'Continue';bn.className='btnnext';}
+  document.getElementById('ca').innerHTML=SLIDES[cur]();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(cur===2) initPB();
+  if(cur===4) initPay();
+  if(cur===5) initWhy();
+}
+
+/* ── DATE HELPER ── */
+function monthsFromNow(n){
+  var d=new Date(), m=d.getMonth()+n, y=d.getFullYear()+Math.floor(m/12);
+  m=m%12;
+  return ['January','February','March','April','May','June','July','August','September','October','November','December'][m]+' '+y;
+}
+function nowMonthYear(){
+  var d=new Date();
+  return ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear();
+}
+
+/* ── SVG CLOSET ── */
+var PNL='#ddd4b4',SHF='#cfc5a0',ROD='#b0b0b0',RODS='#888',
+    BG='#f0ebe0',WL='#c8be9e',FL='#b8ae8e',DRB='#d8cc9e',DRF='#ccc090',DRH='#9a9a9a';
+
+function R(x,y,w,h,f,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" rx="'+(rx||0)+'"/>';}
+function Rod(x,y,w){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="5" rx="2.5" fill="'+ROD+'" stroke="'+RODS+'" stroke-width=".8"/><circle cx="'+(x+4)+'" cy="'+(y+2.5)+'" r="3" fill="#ccc" stroke="'+RODS+'" stroke-width=".6"/><circle cx="'+(x+w-4)+'" cy="'+(y+2.5)+'" r="3" fill="#ccc" stroke="'+RODS+'" stroke-width=".6"/>';}
+function Shirt(cx,ry,col,hw){hw=hw||22;var hy=ry+5,s='';
+  s+='<path d="M'+cx+' '+ry+' Q'+cx+' '+(hy-6)+' '+cx+' '+(hy-6)+'" stroke="#888" stroke-width="1.2" fill="none"/>';
+  s+='<path d="M'+cx+' '+(hy-1)+' L'+(cx-hw/2)+' '+(hy+10)+' L'+(cx+hw/2)+' '+(hy+10)+' Z" stroke="#999" stroke-width="1" fill="none"/>';
+  s+=R(cx-hw/2+1,hy+10,hw-2,38,col,2);
+  s+='<path d="M'+(cx-hw/2+1)+' '+(hy+12)+' L'+(cx-hw/2-8)+' '+(hy+26)+' L'+(cx-hw/2+1)+' '+(hy+28)+' Z" fill="'+col+'" opacity=".85"/>';
+  s+='<path d="M'+(cx+hw/2-1)+' '+(hy+12)+' L'+(cx+hw/2+8)+' '+(hy+26)+' L'+(cx+hw/2-1)+' '+(hy+28)+' Z" fill="'+col+'" opacity=".85"/>';
+  return s;}
+function Dress(cx,ry,col){var hy=ry+5,s='';
+  s+='<path d="M'+cx+' '+ry+' Q'+cx+' '+(hy-7)+' '+cx+' '+(hy-7)+'" stroke="#888" stroke-width="1.2" fill="none"/>';
+  s+='<path d="M'+cx+' '+(hy-1)+' L'+(cx-14)+' '+(hy+10)+' L'+(cx+14)+' '+(hy+10)+' Z" stroke="#999" stroke-width="1" fill="none"/>';
+  s+=R(cx-12,hy+10,24,35,col,2);
+  s+='<rect x="'+(cx-10)+'" y="'+(hy+10)+'" width="5" height="15" rx="1" fill="'+col+'" opacity=".9"/>';
+  s+='<rect x="'+(cx+5)+'" y="'+(hy+10)+'" width="5" height="15" rx="1" fill="'+col+'" opacity=".9"/>';
+  s+='<path d="M'+(cx-12)+' '+(hy+42)+' L'+(cx-26)+' '+(hy+105)+' L'+(cx+26)+' '+(hy+105)+' L'+(cx+12)+' '+(hy+42)+' Z" fill="'+col+'" opacity=".95"/>';
+  return s;}
+function Drawer(x,y,w,h){var s='',hcx=x+w/2,hcy=y+h/2;
+  s+=R(x,y,w,h,DRB,2);s+=R(x+2,y+2,w-4,h-4,DRF,1);
+  s+=R(hcx-16,hcy-3,32,6,DRH,3);
+  s+='<circle cx="'+(hcx-12)+'" cy="'+hcy+'" r="1.5" fill="#777"/>';
+  s+='<circle cx="'+(hcx+12)+'" cy="'+hcy+'" r="1.5" fill="#777"/>';
+  return s;}
+
+function buildSVG(ak){
+  var W=480,H=360,s='';
+  s+='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" width="100%" style="display:block;">';
+  s+=R(0,0,W,H,BG);s+=R(0,334,W,26,FL);
+  s+='<line x1="0" y1="334" x2="'+W+'" y2="334" stroke="#a09070" stroke-width="1.5"/>';
+  s+=R(0,10,14,324,WL);s+=R(466,10,14,324,WL);s+=R(0,10,W,12,WL);
+  s+=R(108,22,14,312,PNL);s+=R(234,22,14,312,PNL);s+=R(350,22,14,312,PNL);
+  /* Long hang */
+  var LX=16,LW=92;
+  s+=R(LX,22,LW,8,SHF);s+=Rod(LX+2,52,LW-4);s+=Dress(LX+LW/2,52,'#c4a8d4');
+  /* Double hang */
+  var DX=122,DW=112;
+  s+=R(DX,22,DW,8,SHF);s+=Rod(DX+2,50,DW-4);
+  s+=Shirt(DX+22,50,'#a8c4d8',24);s+=Shirt(DX+56,50,'#c8b4d4',24);s+=Shirt(DX+90,50,'#b4d4b8',24);
+  s+=R(DX,168,DW,8,SHF);s+=Rod(DX+2,200,DW-4);
+  s+=Shirt(DX+22,200,'#d4b8a8',24);s+=Shirt(DX+56,200,'#a8b8d4',24);s+=Shirt(DX+90,200,'#d4cca8',24);
+  /* Drawers */
+  var RX=248,RW=102;
+  s+=R(RX,22,RW,8,SHF);s+=R(RX,58,RW,7,SHF);s+=R(RX,98,RW,7,SHF);s+=R(RX,138,RW,7,SHF);
+  s+=Drawer(RX+2,168,RW-4,52);s+=Drawer(RX+2,224,RW-4,52);s+=Drawer(RX+2,280,RW-4,52);
+  /* Shelving */
+  var SX=364,SW=100;
+  s+=R(SX,22,SW,8,SHF);
+  var gap=(334-38)/6;
+  for(var i=0;i<5;i++) s+=R(SX,Math.round(38+gap*(i+1)),SW,7,SHF);
+  /* Labels */
+  [{x:LX+LW/2,t:'Long hang'},{x:DX+DW/2,t:'Double hang'},{x:RX+RW/2,t:'Drawers'},{x:SX+SW/2,t:'Shelving'}].forEach(function(l){
+    s+='<rect x="'+(l.x-28)+'" y="340" width="56" height="16" rx="8" fill="rgba(0,0,0,0.12)"/>';
+    s+='<text x="'+l.x+'" y="352" text-anchor="middle" font-size="9" fill="rgba(0,0,0,0.5)" font-family="sans-serif" font-weight="500">'+l.t+'</text>';
+  });
+  /* Highlight */
+  if(ak){
+    var zones={longhang:{x:14,y:10,w:108,h:326},dblhang:{x:122,y:10,w:126,h:326},drawers:{x:248,y:10,w:116,h:326},shelving:{x:364,y:10,w:102,h:326}};
+    var cols={longhang:'#534AB7',dblhang:'#1D9E75',drawers:'#D85A30',shelving:'#BA7517'};
+    var z=zones[ak],c=cols[ak];
+    if(ak!=='longhang') s+='<rect x="14" y="10" width="108" height="326" fill="rgba(0,0,0,0.5)"/>';
+    if(ak!=='dblhang')  s+='<rect x="122" y="10" width="126" height="326" fill="rgba(0,0,0,0.5)"/>';
+    if(ak!=='drawers')  s+='<rect x="248" y="10" width="116" height="326" fill="rgba(0,0,0,0.5)"/>';
+    if(ak!=='shelving') s+='<rect x="364" y="10" width="102" height="326" fill="rgba(0,0,0,0.5)"/>';
+    s+='<rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" fill="rgba(255,255,255,0.04)" stroke="'+c+'" stroke-width="3" rx="4"/>';
+  }
+  s+='</svg>';
+  return s;
+}
+
+var SINFO={
+  longhang:{icon:'👗',title:'Long hang section',desc:'One shelf on top, rod below — for dresses, coats and formal wear.',chips:['Dresses','Coats','Formal wear'],detail:'68" of clearance from rod to floor. Top shelf stores bags, hats and accessories. Clothes hang freely without touching the base.'},
+  dblhang:{icon:'👔',title:'Double hang section',desc:'Two rods stacked — doubles your hanging space for shirts and jackets.',chips:['Shirts','Jackets','Folded pants'],detail:'Upper rod at ~84" and lower rod at ~41" from the floor. Mid-shelf sits between the two rods. Same width — twice the garments.'},
+  drawers:{icon:'🗂️',title:'Drawer section',desc:'3 shelves up top for folded items, 3 drawers below.',chips:['Folded clothes','Accessories','Undergarments'],detail:'Shelves are spaced so you see everything at a glance. 75% extension slides standard — or upgrade to 100% full-extension soft-close.'},
+  shelving:{icon:'📚',title:'Shelving section',desc:'5 shelves spaced 12" apart — for shoes, folds, or anything you want visible.',chips:['Shoes','Folded sweaters','Bags'],detail:'12" spacing fits most folded items and shoes. Fully adjustable — reconfigure any time your needs change.'}
+};
+
+function selectSection(key){
+  activeKey=(activeKey===key)?null:key;
+  var sw=document.getElementById('csvg');
+  if(sw) sw.innerHTML=buildSVG(activeKey);
+  ['longhang','dblhang','drawers','shelving'].forEach(function(k){
+    var b=document.getElementById('sb-'+k),d=document.getElementById('sd-'+k);
+    if(b) b.className='sbtn'+(k===activeKey?' act':'');
+    if(d) d.className='sdet'+(k===activeKey?' open':'');
+  });
+}
+
+/* ── PRICE BUILDER ── */
+var PB={base:1850,upg:380,opt:520,on:{base:false,upg:false,opt:false,cpn:false},ul:{base:true,upg:false,opt:false,cpn:false}};
+function pbSub(){return (PB.on.base?PB.base:0)+(PB.on.upg?PB.upg:0)+(PB.on.opt?PB.opt:0);}
+function pbTotal(){var s=pbSub();return PB.on.cpn?Math.round(s*0.6):s;}
+var animT=null;
+function animPrice(to){
+  var el=document.getElementById('pb-num');if(!el)return;
+  var from=parseInt(el.textContent.replace(/[^0-9]/g,''))||0;
+  if(animT)clearInterval(animT);
+  var steps=20,diff=to-from,step=diff/steps,cnt=0,curr=from;
+  animT=setInterval(function(){cnt++;curr=cnt>=steps?to:Math.round(curr+step);el.textContent='$'+curr.toLocaleString();if(cnt>=steps){clearInterval(animT);animT=null;}},25);
+}
+function togglePB(key){
+  if(key==='base'&&PB.on.base){PB.on={base:false,upg:false,opt:false,cpn:false};PB.ul={base:true,upg:false,opt:false,cpn:false};}
+  else if(!PB.ul[key])return;
+  else{PB.on[key]=!PB.on[key];if(key==='base'&&PB.on.base){PB.ul.upg=true;PB.ul.opt=true;PB.ul.cpn=true;}}
+  updatePBUI();
+}
+function updatePBUI(){
+  var total=pbTotal(),sub=pbSub(),saving=PB.on.cpn&&sub>0;
+  animPrice(total);
+  var ne=document.getElementById('pb-num');if(ne)ne.className='price-number'+(saving?' saving':'');
+  var se=document.getElementById('pb-sub');
+  if(se){if(!PB.on.base)se.textContent='tap the base design to start';else if(saving)se.textContent='40% coupon applied — this is your price';else se.textContent='before your 40% coupon';}
+  var be=document.getElementById('pb-bar');
+  if(be){var p=PB.on.base?Math.max(10,Math.round(sub/(PB.base+PB.upg+PB.opt)*100)):0;be.style.width=p+'%';be.style.background=saving?'#1D9E75':'#534AB7';}
+  var bde=document.getElementById('pb-bd');
+  if(bde){var rows='';if(PB.on.base){var bS=sub;if(PB.on.cpn&&bS>0){var disc=Math.round(bS*0.4);rows+=bdr('#7F77DD','Base design','$'+PB.base.toLocaleString());if(PB.on.upg)rows+=bdr('#5DCAA5','Collection upgrade','+$'+PB.upg.toLocaleString());if(PB.on.opt)rows+=bdr('#EF9F27','Options & finishes','+$'+PB.opt.toLocaleString());rows+=bdr('#F0997B','40% coupon','−$'+disc.toLocaleString());}else{rows+=bdr('#7F77DD','Base design','$'+PB.base.toLocaleString());if(PB.on.upg)rows+=bdr('#5DCAA5','Collection upgrade','+$'+PB.upg.toLocaleString());if(PB.on.opt)rows+=bdr('#EF9F27','Options & finishes','+$'+PB.opt.toLocaleString());}}bde.innerHTML=rows;}
+  [{k:'base',cls:'base-item'},{k:'upg',cls:'toggle-item'},{k:'opt',cls:'toggle-item'},{k:'cpn',cls:'coupon-item'}].forEach(function(x){
+    var el=document.getElementById('pi-'+x.k);if(!el)return;
+    var on=PB.on[x.k],ul=PB.ul[x.k];
+    el.className='pitem '+x.k+'-item'+(ul?' unlocked':'')+(on?' on':'');
+    var tog=document.getElementById('ptog-'+x.k);if(tog)tog.textContent=on?'✓':'';
+  });
+  var sb=document.getElementById('savings-box');
+  if(sb){sb.className='savingsbox'+(saving?' show':'');if(saving){document.getElementById('sav-amount').textContent='You saved $'+Math.round(sub*0.4).toLocaleString()+'!';document.getElementById('sav-before').textContent='$'+sub.toLocaleString();document.getElementById('sav-after').textContent='$'+total.toLocaleString();}}
+}
+function bdr(col,lbl,val){return '<div class="bd-row"><div class="bd-label"><div class="bd-dot" style="background:'+col+'"></div><span style="color:rgba(255,255,255,0.6);">'+lbl+'</span></div><span style="color:rgba(255,255,255,0.85);font-weight:500;">'+val+'</span></div>';}
+function initPB(){PB.on={base:false,upg:false,opt:false,cpn:false};PB.ul={base:true,upg:false,opt:false,cpn:false};updatePBUI();}
+
+/* ── PAYMENT ── */
+var selPay=null;
+function initPay(){selPay=null;}
+function selPayOpt(key){
+  selPay=selPay===key?null:key;
+  ['cc','check','fin'].forEach(function(k){
+    var el=document.getElementById('pay-'+k);if(!el)return;
+    el.className='pay-opt'+(k===selPay?' selected'+(k==='fin'?' fin':''):'');
+  });
+  updatePayCalc();
+}
+function updatePayCalc(){
+  var v=parseInt(document.getElementById('pay-slider').value)||2000;
+  var deposit=Math.round(v*0.2);
+  var financed=v-deposit;
+  var monthly=Math.max(35,Math.round(financed/18));
+  var fd=monthsFromNow(19);
+  var els={
+    'pay-price-disp':'$'+v.toLocaleString(),
+    'fin-deposit':'$'+deposit.toLocaleString(),
+    'fin-amount':'$'+financed.toLocaleString(),
+    'fin-monthly':'$'+monthly.toLocaleString()+'/mo',
+    'fin-end1':fd,'fin-end2':fd,'fin-start':nowMonthYear(),
+    'chk-dep':'$'+Math.round(v*0.1).toLocaleString(),
+    'chk-first':'$'+Math.round(v*0.4).toLocaleString(),
+    'chk-final':'$'+Math.round(v*0.5).toLocaleString(),
+    'chk-total':'$'+v.toLocaleString(),
+    'cc-dep':'$'+Math.round(v*0.1).toLocaleString(),
+    'cc-first':'$'+Math.round(v*0.4).toLocaleString(),
+    'cc-final':'$'+Math.round(v*0.5).toLocaleString(),
+    'cc-total':'$'+v.toLocaleString()
+  };
+  Object.keys(els).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=els[id];});
+}
+function onSlider(v){updatePayCalc();}
+
+/* ── WHY US ── */
+var activeWS=null,activeWI=null;
+function initWhy(){activeWS=null;activeWI=null;}
+function selWS(key){
+  activeWS=activeWS===key?null:key;
+  ['years','warranty','subs'].forEach(function(k){var el=document.getElementById('ws-'+k);if(el)el.className='wstat'+(k===activeWS?' act':'');});
+  var details={
+    years:{bg:'rgba(83,74,183,0.15)',col:'#AFA9EC',title:'35+ years of trusted service',text:'Over three decades of designing, building, and installing custom closets. That kind of track record happens because we do great work, every single time, for every single client.'},
+    warranty:{bg:'rgba(29,158,117,0.12)',col:'#5DCAA5',title:'7-year written warranty',text:'Every product we install is covered by a seven-year written warranty — not a verbal promise, a legal document. If anything fails under normal use, we fix it. Period.'},
+    subs:{bg:'rgba(216,90,48,0.12)',col:'#F0997B',title:'Zero subcontractors — ever',text:'Every single person who enters your home — designer, installer, assistant — is a direct Closets by Design employee. Trained, insured, and background-checked by us. You will never have an unaccountable stranger in your home.'}
+  };
+  var wd=document.getElementById('why-detail');
+  if(wd&&activeWS){var d=details[activeWS];wd.style.background=d.bg;wd.style.padding='14px 16px';wd.innerHTML='<div style="font-size:13px;font-weight:500;color:'+d.col+';margin-bottom:8px;">'+d.title+'</div><div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;">'+d.text+'</div>';}
+  else if(wd){wd.style.background='transparent';wd.style.padding='0';wd.innerHTML='';}
+}
+function selWI(key){
+  activeWI=activeWI===key?null:key;
+  ['factory','schedule','personal'].forEach(function(k){var el=document.getElementById('wi-'+k);if(el)el.className='wti'+(k===activeWI?' lit':'');});
+}
+
+/* ══ SLIDES ══ */
+var SLIDES=[
+
+/* 0 — Agenda */
+function(){
+  return '<div class="slide">'+
+    '<div class="sh" style="background:var(--p900);">'+
+      '<div class="sey" style="color:var(--p200);">Today\'s agenda</div>'+
+      '<div class="stitle" style="color:var(--p50);">Here\'s exactly what we\'ll do together today.</div>'+
+      '<div class="ssub" style="color:var(--p200);margin-top:6px;">One visit. Everything handled. No surprises.</div>'+
+    '</div>'+
+    '<div class="sb" style="padding-top:20px;">'+
+      '<div class="tl">'+
+        tli('1','Measure your space','Every inch — designed around your exact closet, not a template.')+
+        tli('2','Create your starting design','A custom layout built around how you actually live.')+
+        tli('3','Present 3 product lines','Everyday, Classic & Regency — three prices in writing, today.')+
+        tli('4','Customize the look','Colors, finishes, accessories — you pick exactly what you want.')+
+        tli('5','3 flexible payment options','All-in pricing. No hidden fees. Financing available same day.')+
+        tli('6','Schedule your install','Lock in your date before we leave. As soon as 1–2 weeks.')+
+      '</div>'+
+    '</div>'+
+  '</div>';
+},
+
+/* 1 — Closet explorer */
+function(){
+  var html='<div class="slide">'+
+    '<div class="sh" style="background:var(--off);padding-bottom:14px;">'+
+      '<div class="sey" style="color:var(--p600);">Your starting design</div>'+
+      '<div class="stitle">Tap a section to explore.</div>'+
+      '<div class="ssub" style="margin-top:4px;">Every section is built around how you use your space.</div>'+
+    '</div>'+
+    '<div class="explorer">'+
+      '<div class="csvg-wrap" id="csvg">'+buildSVG(activeKey)+'</div>'+
+      '<div class="section-btns">';
+  ['longhang','dblhang','drawers','shelving'].forEach(function(k){
+    var inf=SINFO[k];
+    html+='<div>'+
+      '<button class="sbtn'+(activeKey===k?' act':'')+'" id="sb-'+k+'" onclick="selectSection(\''+k+'\')">'+
+        '<div class="sbico">'+inf.icon+'</div>'+
+        '<div class="sbtxt"><div class="sbttl">'+inf.title+'</div><div class="sbdsc">'+inf.desc+'</div></div>'+
+        '<div class="sbarr">▶</div>'+
+      '</button>'+
+      '<div class="sdet'+(activeKey===k?' open':'')+'" id="sd-'+k+'">'+
+        '<div class="sdetin">'+
+          '<div class="sdchips">'+inf.chips.map(function(c){return '<div class="sdchip">'+c+'</div>';}).join('')+'</div>'+
+          '<div class="sdtxt">'+inf.detail+'</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  });
+  html+='</div></div></div>';
+  return html;
+},
+
+/* 2 — Price builder */
+function(){
+  return '<div class="slide">'+
+    '<div class="sh" style="background:var(--p900);padding-bottom:18px;">'+
+      '<div class="sey" style="color:var(--p200);">You control the price</div>'+
+      '<div class="stitle" style="color:var(--p50);font-size:21px;">Turn things on or off.<br>Watch your price update live.</div>'+
+      '<div class="ssub" style="color:var(--p200);margin-top:6px;">Add what you want. Remove what you don\'t. Your 40% coupon applies to everything.</div>'+
+    '</div>'+
+    '<div class="dark-screen">'+
+      '<div class="price-total-wrap">'+
+        '<div class="price-eyebrow">Your price right now</div>'+
+        '<div class="price-number" id="pb-num">$0</div>'+
+        '<div class="price-sub" id="pb-sub">tap the base design to start</div>'+
+        '<div class="price-bar-track"><div class="price-bar-fill" id="pb-bar" style="width:0%;background:#534AB7;"></div></div>'+
+        '<div class="price-breakdown" id="pb-bd"></div>'+
+      '</div>'+
+      '<div class="price-items">'+
+        pitem('base','base-item','📐','Base functional design','Your custom layout — panels, shelves & rods','$1,850')+
+        pitem('upg','toggle-item','✨','Collection upgrade','Everyday → Classic or Regency look','+$380')+
+        pitem('opt','toggle-item','🎨','Options & finishes','Woodgrain, soft-close slides, molding & more','+$520')+
+        pitem('cpn','coupon-item','🏷️','Apply your 40% coupon','Applied to your entire total — every time','−40%')+
+      '</div>'+
+      '<div class="savingsbox" id="savings-box">'+
+        '<div class="savingsbox-title" id="sav-amount"></div>'+
+        '<div class="savingsbox-text">Without coupon: <strong id="sav-before"></strong> → With coupon: <strong id="sav-after"></strong><br><br>This is just an example — your actual numbers come from your real design, and you see all 3 lines before deciding anything.</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+},
+
+/* 3 — How does that sound */
+function(){
+  return '<div class="slide">'+
+    '<div class="sh" style="background:var(--p900);">'+
+      '<div class="sey" style="color:var(--p200);">Before we begin</div>'+
+      '<div class="stitle" style="color:var(--p50);">How does that sound?</div>'+
+      '<div class="ssub" style="color:var(--p200);margin-top:6px;">We work with you however you want. Everything is your choice.</div>'+
+    '</div>'+
+    '<div class="dvdr"></div>'+
+    '<div class="sb">'+
+      '<div class="qbox">'+
+        '<div class="qt">"I\'ll always give you the same information I give every client — because at the end of the day, this is about your home, your space, and what works for your family."</div>'+
+        '<div class="qa">— Your Closets by Design designer</div>'+
+      '</div>'+
+      '<div style="margin-top:14px;background:var(--t50);border-radius:var(--rlg);padding:14px;">'+
+        '<div style="font-size:13px;font-weight:500;color:var(--t800);margin-bottom:4px;">Next: payment options</div>'+
+        '<div style="font-size:13px;color:var(--t600);line-height:1.6;">Let me show you the three ways you can make this yours today — credit, check, or 0% financing.</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+},
+
+/* 4 — Payment options */
+function(){
+  var fd=monthsFromNow(19), now=nowMonthYear();
+  return '<div class="slide">'+
+    '<div class="sh" style="background:var(--p900);padding-bottom:18px;">'+
+      '<div class="sey" style="color:var(--p200);">Payment options</div>'+
+      '<div class="stitle" style="color:var(--p50);font-size:21px;">Three ways to make this yours today.</div>'+
+      '<div class="ssub" style="color:var(--p200);margin-top:6px;">Tap to explore each option. Adjust the slider to see your numbers.</div>'+
+    '</div>'+
+    '<div class="dark-screen">'+
+
+      /* slider */
+      '<div class="price-input-top">'+
+        '<div class="pit-label">Adjust your estimated project total</div>'+
+        '<div class="pit-val" id="pay-price-disp">$2,000</div>'+
+        '<input type="range" id="pay-slider" min="850" max="8000" step="50" value="2000" style="width:100%;accent-color:#534AB7;" oninput="onSlider(this.value)">'+
+        '<div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px;"><span>$850</span><span>$8,000</span></div>'+
+      '</div>'+
+
+      '<div class="pay-options">'+
+
+      /* CREDIT CARD */
+      '<div class="pay-opt" id="pay-cc" onclick="selPayOpt(\'cc\')">'+
+        '<div class="pay-opt-header">'+
+          '<div class="pay-opt-radio"><div class="pay-radio-dot"></div></div>'+
+          '<div class="pay-opt-icon">💳</div>'+
+          '<div class="pay-opt-body"><div class="pay-opt-title">Credit card</div><div class="pay-opt-sub">Visa, Mastercard, Amex accepted</div></div>'+
+          '<div class="pay-badge" style="background:var(--p50);color:var(--p800);">Instant</div>'+
+        '</div>'+
+        '<div class="pay-detail"><div class="pay-detail-inner">'+
+          '<div class="check-box">'+
+            '<div class="check-row"><span>Deposit (10%) today</span><span class="green" id="cc-dep">$200</span></div>'+
+            '<div class="check-row"><span>1st payment (40%) at signing</span><span id="cc-first">$800</span></div>'+
+            '<div class="check-row"><span>Final (50%) at installation</span><span id="cc-final">$1,000</span></div>'+
+            '<div class="check-row" style="border-top:.5px solid rgba(255,255,255,0.12);margin-top:4px;padding-top:10px;"><span style="color:rgba(255,255,255,0.7);font-weight:500;">Total</span><span class="green" id="cc-total">$2,000</span></div>'+
+          '</div>'+
+          '<div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:8px;line-height:1.5;">Only the last 4 digits of your card are ever recorded.</div>'+
+        '</div></div>'+
+      '</div>'+
+
+      /* CHECK */
+      '<div class="pay-opt" id="pay-check" onclick="selPayOpt(\'check\')">'+
+        '<div class="pay-opt-header">'+
+          '<div class="pay-opt-radio"><div class="pay-radio-dot"></div></div>'+
+          '<div class="pay-opt-icon">📝</div>'+
+          '<div class="pay-opt-body"><div class="pay-opt-title">Check</div><div class="pay-opt-sub">Personal or business check</div></div>'+
+          '<div class="pay-badge" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);">Simple</div>'+
+        '</div>'+
+        '<div class="pay-detail"><div class="pay-detail-inner">'+
+          '<div class="check-box">'+
+            '<div class="check-row"><span>Deposit (10%) today</span><span class="green" id="chk-dep">$200</span></div>'+
+            '<div class="check-row"><span>1st payment (40%) at signing</span><span id="chk-first">$800</span></div>'+
+            '<div class="check-row"><span>Final (50%) at installation</span><span id="chk-final">$1,000</span></div>'+
+            '<div class="check-row" style="border-top:.5px solid rgba(255,255,255,0.12);margin-top:4px;padding-top:10px;"><span style="color:rgba(255,255,255,0.7);font-weight:500;">Total</span><span class="green" id="chk-total">$2,000</span></div>'+
+          '</div>'+
+          '<div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:8px;line-height:1.5;">Checks are mailed back to our office within 24 hours with your signed contract.</div>'+
+        '</div></div>'+
+      '</div>'+
+
+      /* FINANCING */
+      '<div class="pay-opt fin" id="pay-fin" onclick="selPayOpt(\'fin\')">'+
+        '<div class="pay-opt-header">'+
+          '<div class="pay-opt-radio"><div class="pay-radio-dot"></div></div>'+
+          '<div class="pay-opt-icon">🏦</div>'+
+          '<div class="pay-opt-body"><div class="pay-opt-title">0% financing — 18 months</div><div class="pay-opt-sub">Wells Fargo — apply in minutes, approved today</div></div>'+
+          '<div class="pay-badge" style="background:rgba(29,158,117,0.2);color:#5DCAA5;">Most flexible</div>'+
+        '</div>'+
+        '<div class="pay-detail"><div class="pay-detail-inner">'+
+          '<div class="fin-result">'+
+            '<div style="display:flex;gap:10px;margin-bottom:12px;">'+
+              '<div style="flex:1;background:rgba(255,255,255,0.06);border-radius:8px;padding:10px;text-align:center;">'+
+                '<div style="font-size:10px;color:rgba(29,158,117,0.7);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">20% deposit</div>'+
+                '<div style="font-size:22px;font-weight:500;color:#5DCAA5;" id="fin-deposit">$400</div>'+
+                '<div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;">due today</div>'+
+              '</div>'+
+              '<div style="flex:1;background:rgba(255,255,255,0.06);border-radius:8px;padding:10px;text-align:center;">'+
+                '<div style="font-size:10px;color:rgba(29,158,117,0.7);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">amount financed</div>'+
+                '<div style="font-size:22px;font-weight:500;color:#5DCAA5;" id="fin-amount">$1,600</div>'+
+                '<div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;">over 18 months</div>'+
+              '</div>'+
+            '</div>'+
+            '<div class="fin-monthly" id="fin-monthly">$89/mo</div>'+
+            '<div class="fin-note">0% interest — no interest ever, as long as you pay within 18 months.</div>'+
+            '<div class="fin-timeline">'+
+              '<div class="fin-tl-cap"><div class="fin-tl-lbl">Starts</div><div class="fin-tl-val" id="fin-start">'+now+'</div></div>'+
+              '<div class="fin-tl-bar"><div class="fin-tl-fill"></div></div>'+
+              '<div class="fin-tl-cap"><div class="fin-tl-lbl">Paid off</div><div class="fin-tl-val" id="fin-end1">'+fd+'</div></div>'+
+            '</div>'+
+            '<div class="fin-free">⭐ Fully paid off by <strong id="fin-end2">'+fd+'</strong> — and you paid <strong>zero interest</strong> the entire time.</div>'+
+          '</div>'+
+        '</div></div>'+
+      '</div>'+
+
+      '</div>'+
+    '</div>'+
+  '</div>';
+},
+
+/* 5 — Why us */
+function(){
+  return '<div class="slide">'+
+    '<div class="sh" style="background:var(--p900);padding-bottom:18px;">'+
+      '<div class="sey" style="color:var(--p200);">Why Closets by Design</div>'+
+      '<div class="stitle" style="color:var(--p50);font-size:21px;">One company. Start to finish. Always.</div>'+
+      '<div class="ssub" style="color:var(--p200);margin-top:6px;">Tap the stats to learn more. Tap the cards to expand.</div>'+
+    '</div>'+
+    '<div class="dark-screen">'+
+      '<div class="why-stats">'+
+        '<div class="wstat" id="ws-years" onclick="selWS(\'years\')"><div class="wstat-num">35+</div><div class="wstat-lbl">Years of service</div></div>'+
+        '<div class="wstat" id="ws-warranty" onclick="selWS(\'warranty\')"><div class="wstat-num">7yr</div><div class="wstat-lbl">Written warranty</div></div>'+
+        '<div class="wstat" id="ws-subs" onclick="selWS(\'subs\')"><div class="wstat-num">0</div><div class="wstat-lbl">Subcontractors</div></div>'+
+      '</div>'+
+      '<div class="why-detail" id="why-detail"></div>'+
+      '<div class="why-trust-list">'+
+        wti('factory','🏭','Locally made — factory direct pricing','We manufacture our own product. No middleman markups.','Because we design, manufacture, and install everything ourselves, you get factory-direct pricing. That cost advantage goes directly to you.')+
+        wti('schedule','📅','Installation in as little as 1–2 weeks','We schedule it today before we leave.','Most clients go from signing to a fully installed closet in under two weeks. We set your installation date right here, before we leave your home today.')+
+        wti('personal','🤝','I chose Closets by Design for the same reason','This is why I\'m proud to represent this company.','I want you to pick Closets by Design for the same reason I did — no one else combines quality, warranty, and the guarantee that every person in your home is a trained, accountable employee.')+
+      '</div>'+
+      '<div class="why-quote"><div class="why-quote-txt">"I would love to be your designer and help organize your home for you."</div><div class="why-quote-attr">— Your Closets by Design designer</div></div>'+
+    '</div>'+
+  '</div>';
+},
+
+/* 6 — Closing */
+function(){
+  return '<div class="closing">'+
+    '<div class="closing-big">📐</div>'+
+    '<div class="closing-title">We\'re ready to start measuring.</div>'+
+    '<div class="closing-sub">You know exactly what today looks like — a custom design, three prices in writing, and an install date before we leave.<br><br>Let\'s go see your space.</div>'+
+    '<div class="confrow">'+
+      '<div class="confi"><span style="font-size:20px;">✅</span><span>Agenda — what we\'ll do today</span></div>'+
+      '<div class="confi"><span style="font-size:20px;">✅</span><span>How we price — you control it, coupon applied</span></div>'+
+      '<div class="confi"><span style="font-size:20px;">✅</span><span>Payment — credit, check, or 0% financing</span></div>'+
+      '<div class="confi"><span style="font-size:20px;">✅</span><span>Why us — 35+ years, 0 subs, 7yr warranty</span></div>'+
+    '</div>'+
+  '</div>';
+}
+
+];
+
+function tli(n,t,d){return '<div class="tli"><div class="tl-n">'+n+'</div><div class="tl-line"></div><div class="tlt">'+t+'</div><div class="tld">'+d+'</div></div>';}
+function pitem(k,cls,icon,title,desc,price){return '<div class="pitem '+cls+'" id="pi-'+k+'" onclick="togglePB(\''+k+'\')"><div class="pitem-toggle" id="ptog-'+k+'"></div><div class="pitem-icon">'+icon+'</div><div class="pitem-body"><div class="pitem-title">'+title+'</div><div class="pitem-desc">'+desc+'</div></div><div class="pitem-price">'+price+'</div></div>';}
+function wti(k,icon,title,desc,expand){return '<div class="wti" id="wi-'+k+'" onclick="selWI(\''+k+'\')"><div class="wti-icon">'+icon+'</div><div class="wti-body"><div class="wti-title">'+title+'</div><div class="wti-desc">'+desc+'</div><div class="wti-expand">'+expand+'</div></div></div>';}
+function onSlider(v){updatePayCalc();}
+
+render();
+</script>
+</body>
+</html>
